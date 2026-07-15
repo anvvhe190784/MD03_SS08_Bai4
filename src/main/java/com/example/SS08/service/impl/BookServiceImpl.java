@@ -2,8 +2,6 @@ package com.example.SS08.service.impl;
 
 import com.example.SS08.dto.BookCreateDTO;
 import com.example.SS08.dto.BookResponseDTO;
-import com.example.SS08.dto.BookUpdateStockDTO;
-import com.example.SS08.exception.ResourceNotFoundException;
 import com.example.SS08.model.Book;
 import com.example.SS08.repository.BookRepository;
 import com.example.SS08.service.BookService;
@@ -70,23 +68,6 @@ public class BookServiceImpl implements BookService {
                 .author(savedBook.getAuthor())
                 .stock(savedBook.getStock())
                 .coverUrl(savedBook.getCoverUrl())
-                .build();
-    }
-
-    @Override
-    public BookResponseDTO updateBook(Long id, BookUpdateStockDTO dto) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Book not found with id: " + id));
-
-        book.setStock(dto.getStock());
-        Book updatedBook = bookRepository.save(book);
-
-        return BookResponseDTO.builder()
-                .id(updatedBook.getId())
-                .title(updatedBook.getTitle())
-                .author(updatedBook.getAuthor())
-                .stock(updatedBook.getStock())
-                .coverUrl(updatedBook.getCoverUrl())
                 .build();
     }
 }
