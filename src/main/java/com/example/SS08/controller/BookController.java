@@ -3,6 +3,7 @@ package com.example.SS08.controller;
 import com.example.SS08.dto.ApiResponse;
 import com.example.SS08.dto.BookCreateDTO;
 import com.example.SS08.dto.BookResponseDTO;
+import com.example.SS08.dto.BookUpdateStockDTO;
 import com.example.SS08.service.BookService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +11,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -61,5 +65,20 @@ public class BookController {
                     .build();
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(exceptionResponse);
         }
+    }
+
+    @PatchMapping("/update/{id}")
+    public ResponseEntity<ApiResponse<BookResponseDTO>> updateBookStock(
+            @PathVariable Long id,
+            @RequestBody @Valid BookUpdateStockDTO dto) {
+        
+        BookResponseDTO updatedBook = bookService.updateBook(id, dto);
+        
+        ApiResponse<BookResponseDTO> successResponse = ApiResponse.<BookResponseDTO>builder()
+                .success(true)
+                .message("Book stock updated successfully")
+                .data(updatedBook)
+                .build();
+        return ResponseEntity.ok(successResponse);
     }
 }
