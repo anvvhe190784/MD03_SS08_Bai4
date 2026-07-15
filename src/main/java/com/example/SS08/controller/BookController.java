@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -78,6 +79,18 @@ public class BookController {
                 .success(true)
                 .message("Book stock updated successfully")
                 .data(updatedBook)
+                .build();
+        return ResponseEntity.ok(successResponse);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<BookResponseDTO>> getBookById(@PathVariable Long id) {
+        BookResponseDTO book = bookService.getBookById(id);
+        
+        ApiResponse<BookResponseDTO> successResponse = ApiResponse.<BookResponseDTO>builder()
+                .success(true)
+                .message("Book retrieved successfully")
+                .data(book)
                 .build();
         return ResponseEntity.ok(successResponse);
     }

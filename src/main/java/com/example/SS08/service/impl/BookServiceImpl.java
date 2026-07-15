@@ -89,4 +89,18 @@ public class BookServiceImpl implements BookService {
                 .coverUrl(updatedBook.getCoverUrl())
                 .build();
     }
+
+    @Override
+    public BookResponseDTO getBookById(Long id) {
+        Book book = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Book not found with id: " + id));
+
+        return BookResponseDTO.builder()
+                .id(book.getId())
+                .title(book.getTitle())
+                .author(book.getAuthor())
+                .stock(book.getStock())
+                .coverUrl(book.getCoverUrl())
+                .build();
+    }
 }

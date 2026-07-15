@@ -7,4 +7,5 @@ import com.example.SS08.dto.BookUpdateStockDTO;
 public interface BookService {
     BookResponseDTO createBook(BookCreateDTO dto);
     BookResponseDTO updateBook(Long id, BookUpdateStockDTO dto);
+    BookResponseDTO getBookById(Long id);
 }
